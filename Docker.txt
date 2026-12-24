@@ -6,7 +6,7 @@ WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 
-RUN mvn clean package -DskipTests
+RUN mvn -e clean package -DskipTests
 
 # Run the application using Tomcat 9
 FROM tomcat:9.0-jdk11-temurin
