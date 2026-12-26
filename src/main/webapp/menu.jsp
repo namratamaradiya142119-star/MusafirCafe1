@@ -1,4 +1,3 @@
-
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.Locale"%>
@@ -7,7 +6,6 @@
 <%!
     private String escapeHtml(String value) {
         if (value == null) return "";
-
         return value.replace("&", "&amp;")
                     .replace("<", "&lt;")
                     .replace(">", "&gt;")
@@ -18,7 +16,6 @@
 
 <%
     String context = request.getContextPath();
-
     String role = (String) session.getAttribute("role");
     boolean loggedIn = session.getAttribute("userId") != null;
     boolean admin = loggedIn && "ADMIN".equalsIgnoreCase(role);
@@ -32,494 +29,526 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#173b2c">
 <title>Our Menu | Musafir Café</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+    --green: #183b2c;
+    --green-deep: #10291f;
+    --green-soft: #e8eee8;
+    --gold: #c6a66b;
+    --gold-dark: #9b7944;
+    --cream: #f7f5ef;
+    --paper: #fffefa;
+    --ink: #202820;
+    --muted: #747b72;
+    --line: #e7e3d9;
+    --shadow: 0 14px 38px rgba(25, 48, 35, .09);
 }
 
-:root {
-    --espresso: #241914;
-    --deep-coffee: #35251E;
-    --coffee-light: #49362C;
-    --champagne: #C5A16B;
-    --ivory: #F5F0E8;
-    --mocha: #80634F;
-    --taupe: #D8CBB9;
-    --white: #FFFFFF;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
     font-family: 'DM Sans', sans-serif;
-    background: var(--ivory);
-    color: var(--espresso);
+    color: var(--ink);
+    background: var(--cream);
 }
 
-a {
-    text-decoration: none;
-    transition: .3s;
+a { color: inherit; text-decoration: none; }
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(19, 49, 36, .97);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 5px 24px rgba(0,0,0,.12);
 }
 
-/* NAVIGATION */
-
-header {
-    background: var(--espresso);
-    padding: 18px 6%;
+.nav-wrap {
+    max-width: 1320px;
+    min-height: 78px;
+    margin: auto;
+    padding: 14px 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 25px;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 4px 18px rgba(0,0,0,.18);
+    gap: 24px;
 }
 
-.logo {
-    color: var(--ivory);
+.brand {
+    color: #fff;
     font-family: 'Playfair Display', serif;
-    font-size: 28px;
-    font-weight: bold;
+    font-size: 27px;
+    font-weight: 700;
     white-space: nowrap;
+    letter-spacing: -.5px;
 }
 
-.logo span {
-    color: var(--champagne);
-}
+.brand span { color: var(--gold); }
 
-nav {
+.nav-links {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     flex-wrap: wrap;
-    gap: 20px;
+    gap: 22px;
 }
 
-nav a {
-    color: var(--white);
+.nav-links a {
+    color: #f4f2eb;
     font-size: 12px;
-    font-weight: 600;
-    white-space: nowrap;
+    font-weight: 700;
+    transition: color .2s ease;
 }
 
-nav a:hover {
-    color: var(--champagne);
+.nav-links a:hover { color: var(--gold); }
+
+.nav-links .nav-cart {
+    padding: 11px 18px;
+    border-radius: 30px;
+    color: var(--green-deep);
+    background: var(--gold);
 }
 
-nav .cart-link {
-    background: var(--champagne);
-    color: var(--espresso);
-    padding: 11px 19px;
-    border-radius: 25px;
+.nav-links .nav-cart:hover {
+    color: var(--green-deep);
+    background: #dfc696;
 }
 
-nav .cart-link:hover {
-    background: var(--ivory);
-    color: var(--espresso);
-}
-
-/* PAGE HEADING */
-
-.page-heading {
+.hero {
+    position: relative;
+    min-height: 350px;
+    padding: 82px 20px 76px;
+    display: grid;
+    place-items: center;
     text-align: center;
-    padding: 95px 20px 80px;
+    color: #fff;
+    overflow: hidden;
     background:
-        linear-gradient(rgba(36,25,20,.83), rgba(36,25,20,.88)),
-        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1800&q=85');
-    background-size: cover;
-    background-position: center;
-    color: var(--ivory);
+        linear-gradient(100deg, rgba(13, 39, 27, .88), rgba(13, 39, 27, .58)),
+        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1900&q=85') center/cover;
 }
+
+.hero-content { max-width: 760px; position: relative; }
 
 .eyebrow {
-    color: var(--champagne);
+    color: var(--gold);
     text-transform: uppercase;
     letter-spacing: 4px;
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 11px;
+    font-weight: 800;
 }
 
-.page-heading h1 {
+.hero h1 {
+    margin: 17px 0 13px;
     font-family: 'Playfair Display', serif;
-    font-size: clamp(38px, 5vw, 58px);
-    margin: 17px 0;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.08;
+    font-weight: 600;
 }
 
-.page-heading p {
-    color: #E5D8C8;
-    line-height: 1.8;
+.hero p {
+    color: rgba(255,255,255,.84);
     font-size: 15px;
+    line-height: 1.8;
 }
 
-.heading-line {
-    width: 65px;
+.hero-rule {
+    width: 62px;
     height: 3px;
-    background: var(--champagne);
-    margin: 22px auto 0;
+    margin: 24px auto 0;
     border-radius: 5px;
+    background: var(--gold);
 }
 
-/* MENU */
-
-.menu-section {
-    max-width: 1300px;
+.menu-main {
+    width: min(1240px, 92%);
     margin: auto;
-    padding: 75px 30px 95px;
+    padding: 68px 0 94px;
 }
 
-.section-intro {
+.intro {
+    margin-bottom: 32px;
     text-align: center;
-    margin-bottom: 42px;
 }
 
-.section-intro h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    color: var(--espresso);
-    margin-bottom: 10px;
+.intro .eyebrow { color: var(--gold-dark); letter-spacing: 3px; }
+
+.intro h2 {
+    margin: 10px 0;
+    color: var(--green);
+    font: 600 clamp(29px, 4vw, 39px)/1.2 'Playfair Display', serif;
 }
 
-.section-intro p {
-    color: var(--mocha);
+.intro p {
+    color: var(--muted);
     font-size: 14px;
+    line-height: 1.7;
+}
+
+.menu-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 0 0 28px;
+}
+
+.menu-count {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.search-box {
+    width: min(330px, 100%);
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 13px 17px 13px 43px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    outline: none;
+    background: var(--paper);
+    color: var(--ink);
+    font: 13px 'DM Sans', sans-serif;
+    transition: border .2s, box-shadow .2s;
+}
+
+.search-box input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 4px rgba(198,166,107,.15);
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 17px;
+    pointer-events: none;
 }
 
 .menu-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
 }
 
 .menu-card {
-    background: var(--white);
-    border: 1px solid #E8DFD3;
-    border-radius: 15px;
+    min-width: 0;
     overflow: hidden;
-    box-shadow: 0 6px 22px rgba(36,25,20,.07);
-    transition: .3s;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: var(--paper);
+    box-shadow: 0 5px 20px rgba(25,48,35,.045);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
 .menu-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 32px rgba(36,25,20,.14);
+    transform: translateY(-6px);
+    border-color: rgba(198,166,107,.65);
+    box-shadow: var(--shadow);
 }
 
 .image-container {
-    width: 100%;
-    height: 220px;
+    height: 218px;
     position: relative;
-    background: #E9E1D5;
     overflow: hidden;
+    background: #e9e6dc;
 }
 
 .food-image {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
-    transition: transform .5s;
+    transition: transform .55s ease;
 }
 
-.menu-card:hover .food-image {
-    transform: scale(1.05);
-}
+.menu-card:hover .food-image { transform: scale(1.06); }
 
 .image-placeholder {
     width: 100%;
     height: 100%;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    flex-direction: column;
-    gap: 10px;
-    background: #E9E1D5;
-    color: var(--mocha);
-    text-align: center;
-    padding: 15px;
+    gap: 9px;
+    color: #7a806f;
+    background: linear-gradient(135deg, #eeece3, #e0e5dc);
 }
 
-.placeholder-icon {
-    font-size: 38px;
-}
+.placeholder-icon { font-size: 37px; }
+.image-placeholder p { font-size: 12px; }
 
-.image-placeholder p {
-    font-size: 13px;
-}
-
-.food-details {
-    padding: 23px;
-}
+.food-details { padding: 21px 21px 22px; }
 
 .food-details h3 {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    color: var(--espresso);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
+    color: var(--green);
+    font: 600 22px/1.25 'Playfair Display', serif;
 }
 
 .description {
-    color: var(--mocha);
-    font-size: 13px;
-    line-height: 1.7;
-    min-height: 44px;
+    min-height: 43px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 17px 0 15px;
 }
 
 .price {
-    color: #9A713E;
+    color: var(--green);
     font-size: 21px;
-    font-weight: bold;
-    margin: 17px 0;
+    font-weight: 800;
+    letter-spacing: -.4px;
+}
+
+.price small {
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .7px;
+    text-transform: uppercase;
 }
 
 .quantity-label {
-    font-size: 12px;
-    color: var(--mocha);
-    margin-bottom: 9px;
-    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
 }
 
 .card-actions {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
 }
 
 .quantity-control {
     display: flex;
+    flex: 0 0 auto;
     align-items: center;
-    border: 1px solid var(--taupe);
-    border-radius: 25px;
     overflow: hidden;
-    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 25px;
+    background: #fff;
 }
 
 .quantity-control button {
-    width: 34px;
+    width: 31px;
     height: 38px;
-    border: none;
-    background: #F0E9DE;
-    color: var(--espresso);
-    font-size: 20px;
+    border: 0;
+    color: var(--green);
+    background: #f0f2ec;
+    font-size: 19px;
     cursor: pointer;
+    transition: background .2s;
 }
 
-.quantity-control button:hover {
-    background: var(--champagne);
-}
+.quantity-control button:hover { background: #e1e8df; }
 
 .quantity-control input {
-    width: 38px;
+    width: 31px;
     height: 38px;
-    border: none;
-    outline: none;
+    border: 0;
+    outline: 0;
+    color: var(--ink);
+    background: #fff;
     text-align: center;
-    font-size: 14px;
-    font-weight: bold;
-    color: var(--espresso);
-    background: var(--white);
+    font: 700 13px 'DM Sans', sans-serif;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.quantity-control input::-webkit-outer-spin-button,
+.quantity-control input::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
 }
 
 .add-button {
     flex: 1;
-    border: none;
+    min-height: 40px;
+    padding: 10px 12px;
+    border: 0;
     border-radius: 25px;
-    padding: 12px 10px;
-    background: var(--deep-coffee);
-    color: var(--ivory);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    font-weight: bold;
+    color: #fff;
+    background: var(--green);
+    font: 700 11px 'DM Sans', sans-serif;
     cursor: pointer;
-    transition: .3s;
+    transition: background .2s, transform .2s;
 }
 
 .add-button:hover {
-    background: var(--champagne);
-    color: var(--espresso);
+    background: var(--green-deep);
+    transform: translateY(-1px);
 }
 
-.empty-menu {
+.empty-menu, .no-results {
+    padding: 58px 24px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--paper);
     text-align: center;
-    padding: 65px 25px;
-    background: var(--white);
-    border: 1px solid var(--taupe);
-    border-radius: 15px;
-    color: var(--mocha);
+    color: var(--muted);
 }
 
-.empty-menu .empty-icon {
-    font-size: 42px;
-    margin-bottom: 15px;
+.empty-menu .empty-icon { margin-bottom: 12px; font-size: 42px; }
+.empty-menu h2, .no-results h3 {
+    margin-bottom: 10px;
+    color: var(--green);
+    font: 600 27px 'Playfair Display', serif;
+}
+.empty-menu p, .no-results p { font-size: 13px; line-height: 1.8; }
+.no-results { display: none; }
+
+.site-footer {
+    padding: 48px 6% 22px;
+    color: #e9e9df;
+    background: var(--green-deep);
 }
 
-.empty-menu h2 {
-    font-family: 'Playfair Display', serif;
-    color: var(--espresso);
-    margin-bottom: 12px;
-    font-size: 27px;
-}
-
-.empty-menu p {
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-/* FOOTER */
-
-footer {
-    background: var(--espresso);
-    color: var(--ivory);
-    padding: 40px 7% 25px;
-}
-
-.footer-content {
+.footer-grid {
+    width: min(1180px, 100%);
+    margin: auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-    gap: 30px;
-    margin-bottom: 30px;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 32px;
+    padding-bottom: 32px;
 }
 
-footer h3 {
-    font-family: 'Playfair Display', serif;
-    color: var(--champagne);
-    margin-bottom: 12px;
-    font-size: 20px;
+.site-footer h3 {
+    margin-bottom: 13px;
+    color: var(--gold);
+    font: 600 19px 'Playfair Display', serif;
 }
 
-footer p,
-footer a {
-    color: #D6C9BC;
-    font-size: 13px;
+.site-footer p, .site-footer a {
+    color: rgba(255,255,255,.72);
+    font-size: 12px;
     line-height: 2;
 }
 
-footer a:hover {
-    color: var(--champagne);
-}
+.site-footer a:hover { color: var(--gold); }
 
 .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.15);
+    border-top: 1px solid rgba(255,255,255,.14);
+    padding-top: 19px;
+    color: rgba(255,255,255,.55);
     text-align: center;
-    padding-top: 20px;
-    font-size: 12px;
-    color: #B9A99A;
-    line-height: 2;
+    font-size: 11px;
+    line-height: 1.8;
 }
 
-/* RESPONSIVE */
-
-@media(max-width: 1050px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        justify-content: center;
-    }
+@media (max-width: 950px) {
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    .nav-wrap { flex-direction: column; gap: 13px; }
+    .nav-links { justify-content: center; gap: 16px; }
 }
 
-@media(max-width: 650px) {
-    .page-heading {
-        padding: 65px 18px;
-    }
-
-    .menu-section {
-        padding: 50px 18px 65px;
-    }
-
-    .menu-grid {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 620px) {
+    .hero { min-height: 300px; padding: 65px 18px; }
+    .menu-main { padding: 48px 0 65px; }
+    .menu-grid { grid-template-columns: 1fr; gap: 18px; }
+    .image-container { height: 225px; }
+    .menu-tools { align-items: stretch; flex-direction: column; }
+    .search-box { width: 100%; }
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px 18px; }
+    .nav-links { gap: 12px 15px; }
+    .nav-links a { font-size: 11px; }
+    .brand { font-size: 25px; }
 }
 
-@media(max-width: 450px) {
-    nav {
-        gap: 12px;
-    }
-
-    nav a {
-        font-size: 11px;
-    }
-
-    .logo {
-        font-size: 26px;
-    }
+@media (max-width: 380px) {
+    .card-actions { gap: 7px; }
+    .quantity-control button { width: 28px; }
+    .quantity-control input { width: 27px; }
+    .add-button { padding-inline: 8px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
+<header class="site-header">
+    <div class="nav-wrap">
+        <a class="brand" href="<%=context%>/">Musafir <span>Café.</span></a>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="<%=context%>/">Home</a>
+            <a href="<%=context%>/menu">Menu</a>
+            <a href="<%=context%>/about.jsp">About</a>
+            <a href="<%=context%>/index.jsp#gallery">Gallery</a>
+            <a href="<%=context%>/contact.jsp">Contact</a>
 
-    <div class="logo">Musafir <span>Café.</span></div>
-
-    <nav>
-        <a href="<%=context%>/">Home</a>
-        <a href="<%=context%>/menu">Menu</a>
-        <a href="<%=context%>/about.jsp">About</a>
-        <a href="<%=context%>/index.jsp#gallery">Gallery</a>
-        <a href="<%=context%>/contact.jsp">Contact</a>
-
-        <% if (!loggedIn) { %>
-
-            <a href="<%=context%>/login.jsp">Login</a>
-            <a href="<%=context%>/register.jsp">Register</a>
-
-        <% } else if (admin) { %>
-
-            <a href="<%=context%>/admin/dashboard">Admin Dashboard</a>
-            <a href="<%=context%>/logout">Logout</a>
-
-        <% } else { %>
-
-            <a href="<%=context%>/my-orders">My Orders</a>
-            <a href="<%=context%>/cart" class="cart-link">My Cart</a>
-            <a href="<%=context%>/logout">Logout</a>
-
-        <% } %>
-    </nav>
-
+            <% if (!loggedIn) { %>
+                <a href="<%=context%>/login.jsp">Login</a>
+                <a href="<%=context%>/register.jsp">Register</a>
+            <% } else if (admin) { %>
+                <a href="<%=context%>/admin/dashboard">Admin Dashboard</a>
+                <a href="<%=context%>/logout">Logout</a>
+            <% } else { %>
+                <a href="<%=context%>/my-orders">My Orders</a>
+                <a class="nav-cart" href="<%=context%>/cart">My Cart</a>
+                <a href="<%=context%>/logout">Logout</a>
+            <% } %>
+        </nav>
+    </div>
 </header>
 
-<section class="page-heading">
-
-    <div class="eyebrow">Freshly Prepared For You</div>
-    <h1>Explore Our Menu</h1>
-    <p>Discover your favourites and make every meal memorable.</p>
-    <div class="heading-line"></div>
-
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">Made fresh · Served with warmth</div>
+        <h1>A Menu Worth<br>Travelling For.</h1>
+        <p>Find your favourites, discover something new, and make every moment a little more delicious.</p>
+        <div class="hero-rule"></div>
+    </div>
 </section>
 
-<main class="menu-section">
-
-    <div class="section-intro">
-        <h2>Something Special Awaits</h2>
-        <p>From comforting coffee to delicious meals, find your favourite.</p>
-    </div>
+<main class="menu-main">
+    <section class="intro">
+        <div class="eyebrow">A little something for everyone</div>
+        <h2>Explore Our Menu</h2>
+        <p>Thoughtfully prepared favourites, made to bring people together.</p>
+    </section>
 
     <% if (menuItems == null || menuItems.isEmpty()) { %>
-
         <div class="empty-menu">
             <div class="empty-icon">☕</div>
-            <h2>Our Menu Is Being Updated</h2>
-            <p>No available food items were found. Please check again later.</p>
+            <h2>Something delicious is brewing.</h2>
+            <p>Our menu is being refreshed. Please check back soon.</p>
+        </div>
+    <% } else { %>
+        <div class="menu-tools">
+            <div class="menu-count">Discover your next favourite</div>
+            <label class="search-box">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <input type="search" id="menuSearch" placeholder="Search coffee, meals and more..." aria-label="Search menu">
+            </label>
         </div>
 
-    <% } else { %>
-
-        <div class="menu-grid">
-
+        <div class="menu-grid" id="menuGrid">
             <% for (MenuItem item : menuItems) {
                 if (item == null) continue;
 
@@ -527,126 +556,88 @@ footer a:hover {
                 String itemName = escapeHtml(item.getItemName());
                 String description = escapeHtml(item.getDescription());
                 String imageUrl = item.getImageUrl();
-
-                boolean hasImage = imageUrl != null &&
-                                   !imageUrl.trim().isEmpty();
+                boolean hasImage = imageUrl != null && !imageUrl.trim().isEmpty();
+                String searchText = ((item.getItemName() == null ? "" : item.getItemName()) + " " +
+                                     (item.getDescription() == null ? "" : item.getDescription())).toLowerCase(Locale.ROOT);
             %>
-
-                <div class="menu-card">
-
+                <article class="menu-card" data-search="<%=escapeHtml(searchText)%>">
                     <div class="image-container">
-
                         <% if (hasImage) { %>
-
-                            <img
-                                class="food-image"
-                                src="<%=escapeHtml(imageUrl)%>"
-                                alt="<%=itemName%>"
-                                loading="lazy"
-                                onerror="showImagePlaceholder(this)">
-
+                            <img class="food-image"
+                                 src="<%=escapeHtml(imageUrl)%>"
+                                 alt="<%=itemName%>"
+                                 loading="lazy"
+                                 onerror="showImagePlaceholder(this)">
                             <div class="image-placeholder" style="display:none;">
                                 <span class="placeholder-icon">☕</span>
                                 <p>Photo coming soon</p>
                             </div>
-
                         <% } else { %>
-
                             <div class="image-placeholder">
                                 <span class="placeholder-icon">☕</span>
                                 <p>Photo coming soon</p>
                             </div>
-
                         <% } %>
-
                     </div>
 
                     <div class="food-details">
-
                         <h3><%=itemName%></h3>
-
                         <p class="description"><%=description%></p>
 
-                        <div class="price">
-                            ₹<%=String.format(Locale.US, "%.2f", item.getPrice())%>
+                        <div class="card-bottom">
+                            <div class="price">
+                                ₹<%=String.format(Locale.US, "%.2f", item.getPrice())%>
+                            </div>
+                            <small style="color:var(--muted);font-size:10px;">FRESHLY MADE</small>
                         </div>
 
                         <form action="<%=context%>/cart" method="post">
-
                             <input type="hidden" name="action" value="add">
                             <input type="hidden" name="itemId" value="<%=itemId%>">
 
-                            <div class="quantity-label">Select quantity</div>
-
+                            <div class="quantity-label">Choose quantity</div>
                             <div class="card-actions">
-
                                 <div class="quantity-control">
-
-                                    <button type="button"
-                                            aria-label="Decrease quantity"
-                                            onclick="changeQuantity(<%=itemId%>, -1)">
-                                        −
-                                    </button>
-
-                                    <input
-                                        type="number"
-                                        id="quantity-<%=itemId%>"
-                                        name="quantity"
-                                        value="1"
-                                        min="1"
-                                        max="99"
-                                        required>
-
-                                    <button type="button"
-                                            aria-label="Increase quantity"
-                                            onclick="changeQuantity(<%=itemId%>, 1)">
-                                        +
-                                    </button>
-
+                                    <button type="button" aria-label="Decrease quantity"
+                                            onclick="changeQuantity(<%=itemId%>, -1)">−</button>
+                                    <input type="number" id="quantity-<%=itemId%>" name="quantity"
+                                           value="1" min="1" max="99" required
+                                           aria-label="Quantity for <%=itemName%>">
+                                    <button type="button" aria-label="Increase quantity"
+                                            onclick="changeQuantity(<%=itemId%>, 1)">+</button>
                                 </div>
-
-                                <button type="submit" class="add-button">
-                                    Add to Cart
-                                </button>
-
+                                <button type="submit" class="add-button">Add to Cart</button>
                             </div>
-
                         </form>
-
                     </div>
-
-                </div>
-
+                </article>
             <% } %>
-
         </div>
 
+        <div class="no-results" id="noResults">
+            <h3>No matches found</h3>
+            <p>Try another name or search term.</p>
+        </div>
     <% } %>
-
 </main>
 
-<footer>
-
-    <div class="footer-content">
-
+<footer class="site-footer">
+    <div class="footer-grid">
         <div>
             <h3>Musafir Café.</h3>
-            <p>A place for coffee, conversations and great food.</p>
+            <p>A place for coffee, conversations and great food. Come as you are, leave a little happier.</p>
         </div>
-
         <div>
             <h3>Explore</h3>
             <p>
                 <a href="<%=context%>/">Home</a><br>
                 <a href="<%=context%>/menu">Our Menu</a><br>
                 <a href="<%=context%>/about.jsp">Our Story</a><br>
-                <a href="<%=context%>/index.jsp#gallery">Gallery</a><br>
                 <a href="<%=context%>/contact.jsp">Contact Us</a>
             </p>
         </div>
-
         <div>
-            <h3>Customer</h3>
+            <h3>Your Account</h3>
             <p>
                 <% if (!loggedIn) { %>
                     <a href="<%=context%>/login.jsp">Login</a><br>
@@ -661,51 +652,51 @@ footer a:hover {
                 <% } %>
             </p>
         </div>
-
         <div>
-            <h3>Opening Hours</h3>
+            <h3>Visit Us</h3>
             <p>Every Day<br>9:00 AM – 10:00 PM</p>
         </div>
-
     </div>
-
     <div class="footer-bottom">
-        © 2026 Musafir Café. All Rights Reserved.
-        <br>
+        © 2026 Musafir Café. All Rights Reserved.<br>
         A place for coffee, conversations and great food.
     </div>
-
 </footer>
 
 <script>
 function changeQuantity(itemId, change) {
+    const input = document.getElementById("quantity-" + itemId);
+    if (!input) return;
 
-    const quantityInput =
-        document.getElementById("quantity-" + itemId);
+    let quantity = parseInt(input.value, 10);
+    if (isNaN(quantity)) quantity = 1;
 
-    let quantity = parseInt(quantityInput.value, 10);
-
-    if (isNaN(quantity)) {
-        quantity = 1;
-    }
-
-    quantity += change;
-
-    if (quantity < 1) quantity = 1;
-    if (quantity > 99) quantity = 99;
-
-    quantityInput.value = quantity;
+    quantity = Math.max(1, Math.min(99, quantity + change));
+    input.value = quantity;
 }
 
 function showImagePlaceholder(image) {
-
     image.style.display = "none";
-
     const placeholder = image.nextElementSibling;
+    if (placeholder) placeholder.style.display = "flex";
+}
 
-    if (placeholder) {
-        placeholder.style.display = "flex";
-    }
+const menuSearch = document.getElementById("menuSearch");
+if (menuSearch) {
+    menuSearch.addEventListener("input", function () {
+        const query = this.value.trim().toLowerCase();
+        const cards = document.querySelectorAll(".menu-card");
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+            const matches = card.dataset.search.includes(query);
+            card.style.display = matches ? "" : "none";
+            if (matches) visibleCount++;
+        });
+
+        const noResults = document.getElementById("noResults");
+        if (noResults) noResults.style.display = visibleCount === 0 ? "block" : "none";
+    });
 }
 </script>
 
